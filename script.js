@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const newsToggle = document.getElementById('news-toggle');
   if (newsList && newsToggle) {
     const items = Array.from(newsList.querySelectorAll('li'));
-    const collapsedCount = 4;
+    const collapsedCount = 5;
     const extra = items.slice(collapsedCount);
     if (extra.length) {
       const setExpanded = (expanded) => {
