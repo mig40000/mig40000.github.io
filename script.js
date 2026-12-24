@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const isDark = root.getAttribute('data-theme') === 'dark';
     const label = themeToggle?.querySelector('.theme-label');
     if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
+    themeToggle?.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
   };
   syncToggleLabel();
 
