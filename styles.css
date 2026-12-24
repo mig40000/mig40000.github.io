@@ -492,6 +492,21 @@ html[data-theme="dark"] .content .pub-item .pub-award { background: rgba(251,191
 @media (max-width: 700px) { .service-grid { columns: 1; } }
 
 /* ─── About extras ──────────────────────────────────────────── */
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1px;
+  margin: 1.6rem 0 1.8rem;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.highlight { background: var(--surface); padding: 1rem 1.2rem; display: flex; flex-direction: column; }
+.highlight-label { margin-bottom: .5rem; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.highlight-value { font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.highlight-note { font-size: .82rem; color: var(--accent); line-height: 1.4; }
+.highlight-note + .highlight-value { margin-top: .6rem; }
 .topic-list { max-width: 68ch; }
 .nowrap { white-space: nowrap; }
 .content .news-list a { text-decoration: none; }
