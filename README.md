@@ -8,7 +8,7 @@ and push to `master`; GitHub Pages deploys automatically.
 
 - `index.html` — all content (About, Research, Team, Publications, Teaching, Service)
 - `styles.css` — styling, light/dark theme tokens
-- `script.js` — section navigation, theme toggle, news toggle, publication filters
+- `script.js` — section navigation, theme toggle, news toggle
 - `assets/img/` — avatar, team photo, social-preview card
 - `assets/papers/` — self-hosted paper PDFs
 

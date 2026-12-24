@@ -186,7 +186,7 @@
           <li><span class="news-year">2026</span> Invited to the Program Committees of <em>ISSTA&nbsp;2027</em> and <em>ASE&nbsp;2027</em></li>
           <li><span class="news-year">2026</span> Received a Distinguished Reviewer Award for service on the <em>ASE&nbsp;2026</em> Program Committee</li>
           <li><span class="news-year">2026</span> Project &ldquo;Is Correctness Necessary? An Experiment in Test-Free Program Repair&rdquo; received DKK 2.5 million in funding from Villum Fonden through <em>#VillumExperiment&nbsp;2026</em></li>
-          <li><span class="news-year">2026</span> &ldquo;Sentry: Towards a Sound Dynamic Analysis Framework for Hybrid Android Applications&rdquo; accepted to <em>SECUTE&nbsp;2026</em>, co-located with <em>ASE&nbsp;2026</em> <a class="news-link" href="https://conf.researchr.org/details/ase-2026/secute-2026-papers/3/Sentry-Towards-a-Sound-Dynamic-Analysis-Framework-for-Hybrid-Android-Applications" target="_blank" rel="noopener noreferrer" aria-label="SECUTE 2026 paper details">↗</a></li>
+          <li><span class="news-year">2026</span> &ldquo;Sentry: Towards a Cross-Language Dynamic Analysis Framework for Hybrid Android Applications&rdquo; accepted to <em>SECUTE&nbsp;2026</em>, co-located with <em>ASE&nbsp;2026</em> <a class="news-link" href="https://conf.researchr.org/details/ase-2026/secute-2026-papers/3/Sentry-Towards-a-Sound-Dynamic-Analysis-Framework-for-Hybrid-Android-Applications" target="_blank" rel="noopener noreferrer" aria-label="SECUTE 2026 paper details">↗</a></li>
           <li><span class="news-year">2026</span> &ldquo;PrevaRank: Ranking Plausible Patches by Historic Feature Frequencies&rdquo; accepted for an <em>ASE&nbsp;2026</em> Journal-First presentation <a class="news-link" href="https://conf.researchr.org/details/ase-2026/ase-2026-journal-first/6/PrevaRank-Ranking-Plausible-Patches-by-Historic-Feature-Frequencies" target="_blank" rel="noopener noreferrer" aria-label="ASE 2026 Journal First details">↗</a></li>
           <li><span class="news-year">2026</span> &ldquo;JetTyped: A Study of Cross-Language Type Bugs in Android&rsquo;s JavaScriptEngine&rdquo; accepted to <em>ISSRE&nbsp;2026</em></li>
           <li><span class="news-year">2026</span> Paper on ranking plausible patches by historic feature frequencies accepted in the <em>Journal of Systems and Software (JSS)</em></li>
@@ -212,198 +212,94 @@
         <p class="eyebrow">Focus areas</p>
         <h2 id="research-h" class="section-title">Research</h2>
         <p class="lead">
-          My work sits at the intersection of programming languages and software engineering, with a unifying goal of
-          making software more secure, dependable, and trustworthy — building automated analyses grounded in formal
-          methods yet practical enough to run on real-world codebases.
+          My research is in software engineering and programming languages, with a focus on static program analysis.
+          I develop analyses that detect security and privacy problems in software, and techniques that repair them
+          automatically.
         </p>
-
-        <aside class="agenda">
-          <p class="agenda-label">Research agenda</p>
-          <p>
-            Software is increasingly <em>polyglot</em> — a single application may interleave native code, JavaScript,
-            and foreign-function calls — yet our analyses still reason about one language at a time, leaving
-            vulnerabilities to hide in the seams. Over the next several years, I want to build program-analysis and
-            automated-repair techniques that enforce security and privacy guarantees soundly <em>across</em> these
-            language boundaries, not just within them. My aim is to make those guarantees practical enough for
-            developers and organizations to adopt in everyday workflows — so that trustworthy multilingual software
-            becomes the default rather than the exception.
-          </p>
-        </aside>
+        <p>
+          A large part of my work concerns multilingual programs, in which code written in different languages
+          interacts. Android apps, for example, often combine Java or Kotlin with JavaScript. Most static analyses
+          target a single language and can therefore miss information flows that cross a language boundary. I work
+          on analyses that reason across these boundaries, combining static and dynamic techniques where needed.
+        </p>
+        <p>
+          The other main part is automated program repair, where we use the information computed by a static
+          analysis to generate patches for concurrency bugs and security vulnerabilities. In a new project funded by
+          Villum Fonden, we investigate whether bugs can be repaired without relying on tests or specifications.
+        </p>
 
         <div class="research-grid">
           <article class="research-block">
-            <h3><span class="ra-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>Static Analysis</h3>
-            <p>Scalable techniques to detect bugs and vulnerabilities: automated repair of data races, modular pointer analysis across language boundaries, and repair of security properties in Android and web applications.</p>
+            <h3>Multilingual program analysis</h3>
+            <p>We develop static analyses for programs that cross language boundaries, such as Java code that calls C, or Android apps that execute JavaScript. Our approach is modular: each language is analyzed separately, and the results are then unified.</p>
             <ul>
-              <li>Hippodrome: Data Race Repair Using Static Analysis Summaries — TOSEM, 2023</li>
-              <li>Effects of Program Representation on Pointer Analyses — FASE, 2021</li>
+              <li><span class="pub-label">ISSRE’26</span> <span><a href="assets/papers/jettyped-issre-2026.pdf" target="_blank" rel="noopener noreferrer">JetTyped: A Study of Cross-Language Type Bugs in Android's JavaScriptEngine</a></span></li>
+              <li><span class="pub-label">SANER’26</span> <span><a href="https://arxiv.org/abs/2602.00303" target="_blank" rel="noopener noreferrer">Towards Analyzing N-language Polyglot Programs</a></span></li>
+              <li><span class="pub-label">SCP’25</span> <span><a href="https://doi.org/10.1016/j.scico.2025.103278" target="_blank" rel="noopener noreferrer">Modular Unification of Unilingual Pointer Analyses to Multilingual FFI-based Programs</a></span></li>
             </ul>
           </article>
-
           <article class="research-block">
-            <h3><span class="ra-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></svg></span>Language-Based Security &amp; Information Flow</h3>
-            <p>Enforcing security and privacy guarantees through information-flow control — ensuring sensitive data cannot leak across component or privilege boundaries, with applications to mobile platforms and multilingual systems.</p>
+            <h3>Automated program repair</h3>
+            <p>We use static analysis to generate fixes for data races (Hippodrome) and for information leaks between Android apps (IntentRepair). We also rank plausible patches by their similarity to past developer fixes (PrevaRank).</p>
             <ul>
-              <li>Automated Repair of Information Flow Security in Android — FM, 2024</li>
-              <li>Demand-driven Information Flow Analysis of WebView — ISSRE, 2023</li>
-              <li>IIFA: Modular Inter-App Intent Information Flow Analysis — SecureComm, 2019</li>
+              <li><span class="pub-label">JSS’26</span> <span><a href="https://doi.org/10.1016/j.jss.2026.112921" target="_blank" rel="noopener noreferrer">PrevaRank: Ranking Plausible Patches by Historic Feature Frequencies</a></span></li>
+              <li><span class="pub-label">FM’24</span> <span><a href="https://bugcounting.net/pubs/fm24-intent-repair.pdf" target="_blank" rel="noopener noreferrer">Automated Repair of Information Flow Security in Android Implicit Inter-App Communication</a></span></li>
+              <li><span class="pub-label">TOSEM’23</span> <span><a href="https://arxiv.org/pdf/2108.02490.pdf" target="_blank" rel="noopener noreferrer">Hippodrome: Data Race Repair Using Static Analysis Summaries</a></span></li>
             </ul>
           </article>
-
           <article class="research-block">
-            <h3><span class="ra-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></svg></span>Android Privacy &amp; Security</h3>
-            <p>Android apps combine native code, inter-app communication, and hybrid web APIs. This work surfaces privacy violations, unsafe intent patterns, and data misuse at the scale of real app markets, staying tractable on production codebases.</p>
+            <h3>Android security and privacy</h3>
+            <p>We apply information-flow analysis to determine where sensitive data goes within an app, between apps, and in WebViews. We also conduct large-scale empirical studies, for example on fingerprinting in hybrid apps.</p>
             <ul>
-              <li>Understanding the Impact of Fingerprinting in Hybrid Apps — MOBILESoft, 2023</li>
-              <li>A Large Scale Analysis of Android–Web Hybridization — JSS, 2020</li>
-              <li>PIAnalyzer: Precise PendingIntent Vulnerability Analysis — ESORICS, 2018</li>
+              <li><span class="pub-label">ICSE’27</span> <span>Still Vulnerable: Characterizing Recurring WebView Issues in Sensitive Android Domains</span></li>
+              <li><span class="pub-label">ISSRE’23</span> <span><a href="assets/papers/webview-ifa-issre-2023.pdf" target="_blank" rel="noopener noreferrer">Demand-driven Information Flow Analysis of WebView in Android Hybrid Apps</a></span></li>
+              <li><span class="pub-label">MOBILESoft’23</span> <span><a href="https://doi.org/10.1109/MOBILSoft59058.2023.00011" target="_blank" rel="noopener noreferrer">Understanding the Impact of Fingerprinting in Android Hybrid Apps</a></span></li>
             </ul>
           </article>
-
           <article class="research-block">
-            <h3><span class="ra-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>Multilingual Program Analysis</h3>
-            <p>Modern systems span multiple languages and runtimes. This research builds unified abstract models of memory, pointers, and control flow for sound, modular reasoning across language boundaries and foreign-function interfaces.</p>
+            <h3>Software testing</h3>
+            <p>We detect and reproduce flaky tests in Android apps by exploring the order and timing of events. We have also studied the long-term evolution of the NetBSD test suite.</p>
             <ul>
-              <li>Modular Unification of Unilingual Pointer Analyses — SCP, 2025</li>
-              <li>Challenges of Multilingual Program Specification and Analysis — ISoLA, 2024</li>
-              <li>Towards Analyzing N-language Polyglot Programs — SANER, 2026</li>
-            </ul>
-          </article>
-
-          <article class="research-block">
-            <h3><span class="ra-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg></span>Software Testing</h3>
-            <p>Flaky tests erode developer confidence and slow CI pipelines. This thread investigates timing-sensitive failures in GUI-driven mobile apps, reproducing and diagnosing flaky behavior through event-order exploration and targeted event delays.</p>
-            <ul>
-              <li>Reproducing Timing-dependent GUI Flaky Tests — ISSTA, 2024</li>
-              <li>Flaky Test Detection in Android via Event Order Exploration — ESEC/FSE, 2021</li>
+              <li><span class="pub-label">VST’26</span> <span><a href="https://arxiv.org/abs/2511.00915" target="_blank" rel="noopener noreferrer">Empirical Derivations from an Evolving Test Suite</a></span></li>
+              <li><span class="pub-label">ISSTA’24</span> <span><a href="https://zhendong2050.github.io/res/ISSTA24.pdf" target="_blank" rel="noopener noreferrer">Reproducing Timing-Dependent GUI Flaky Tests in Android Apps via a Single Event Delay</a></span></li>
+              <li><span class="pub-label">FSE’21</span> <span><a href="https://www.comp.nus.edu.sg/~abhik/pdf/FSE21.pdf" target="_blank" rel="noopener noreferrer">Flaky Test Detection in Android via Event Order Exploration</a></span></li>
             </ul>
           </article>
         </div>
 
-        <h3 class="subhead">Funded Projects</h3>
-        <div class="project-cards">
+        <h3 class="subhead">Current Projects</h3>
+        <ul class="project-list">
+          <li class="project">
+            <h4><a href="https://portal.findresearcher.sdu.dk/en/projects/is-correctness-necessary-an-experiment-in-test-free-program-repai/" target="_blank" rel="noopener noreferrer">Is Correctness Necessary? An Experiment in Test-Free Program Repair <span aria-hidden="true">↗</span></a></h4>
+            <p class="project-meta">Principal Investigator · Villum Fonden, Villum Experiment 2026 · DKK 2,500,000</p>
+            <p class="project-about">Most repair techniques rely on tests or specifications to judge whether a patch is correct. This project investigates how far repair can go without them, using structural information in the code itself. We will develop a repair system, NoTestFix, and study which bugs can be repaired this way in C, Java, and Python.</p>
+          </li>
+          <li class="project">
+            <h4><a href="https://direc.dk/privacy-in-the-realm-of-multilingual-programs-security-in-hybrid-apps/" target="_blank" rel="noopener noreferrer">Privacy in the Realm of Multilingual Programs: Security in Hybrid Apps <span aria-hidden="true">↗</span></a></h4>
+            <p class="project-meta">Principal Investigator · Digital Research Centre Denmark (DIREC) · DKK 2,000,000 · 2025–2027</p>
+            <p class="project-about">Hybrid Android apps combine native code with JavaScript, and existing analyses can miss sensitive data that flows between the two. Together with Aarhus University, we are developing a combined static and dynamic analysis that tracks these flows. Our industrial partner, AiroFit, will evaluate it in its own development workflow.</p>
+          </li>
+        </ul>
 
-          <article class="project-card">
-            <div class="project-card-header">
-              <h4>Is Correctness Necessary? An Experiment in Test-Free Program Repair</h4>
-              <span class="project-role">Principal Investigator</span>
-            </div>
-            <dl class="project-meta">
-              <dt>Funding</dt><dd>Villum Fonden</dd>
-              <dt>Programme</dt><dd>Villum Experiment 2026</dd>
-              <dt>Grant</dt><dd>DKK 2,500,000</dd>
-            </dl>
-            <details class="project-objectives">
-              <summary>Objectives</summary>
-              <ul>
-                <li>Develop NoTestFix, an oracle-free program-repair system that uses structural signals intrinsic to code.</li>
-                <li>Test whether combining type-aware, pattern-based, and structure-preserving signals can produce valid repairs without tests or specifications.</li>
-                <li>Establish the boundary between Structurally Inferable and Semantically Irreducible bugs across C, Java, and Python.</li>
-              </ul>
-            </details>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <h4>Privacy in the Realm of Multilingual Programs: Security in Hybrid Apps</h4>
-              <span class="project-role">Principal Investigator</span>
-            </div>
-            <dl class="project-meta">
-              <dt>Funding</dt><dd>Digital Research Centre Denmark (DIREC)</dd>
-              <dt>Grant</dt><dd>DKK 2,000,000</dd>
-              <dt>Period</dt><dd>2025–2027</dd>
-            </dl>
-            <details class="project-objectives">
-              <summary>Objectives</summary>
-              <ul>
-                <li>Build a multilingual analysis tool for hybrid Android apps.</li>
-                <li>Combine static and dynamic analysis to detect sensitive cross-language data flows.</li>
-                <li>Identify privacy and security issues across native, JavaScript, and FFI boundaries.</li>
-                <li>Validate with the industrial partner AiroFit in real development workflows.</li>
-              </ul>
-            </details>
-            <a class="project-link" href="https://direc.dk/privacy-in-the-realm-of-multilingual-programs-security-in-hybrid-apps/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <h4>Beyond Patching: Empowering Organizations to Stay Ahead of Software Security Threats</h4>
-              <span class="project-role">Co-Principal Investigator</span>
-            </div>
-            <dl class="project-meta">
-              <dt>Funding</dt><dd>Digital Lead (EU Structural Funds)</dd>
-              <dt>Period</dt><dd>Oct 2025 – Jun 2026</dd>
-            </dl>
-            <details class="project-objectives">
-              <summary>Objectives</summary>
-              <ul>
-                <li>Accelerate vulnerability remediation through structured analysis based on type systems and program dependencies.</li>
-                <li>Analyze data-flow patterns to identify constraint violations that lead to security risks.</li>
-                <li>Generate targeted repair recommendations using automated program repair and agentic AI.</li>
-              </ul>
-            </details>
-            <a class="project-link" href="https://portal.findresearcher.sdu.dk/en/projects/beyond-patching-empowering-organizations-to-stay-ahead-of-softwar/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <h4>Programming Principles and Abstraction for Privacy</h4>
-              <span class="project-role">Participant</span>
-            </div>
-            <dl class="project-meta">
-              <dt>Funding</dt><dd>Deutsche Forschungsgemeinschaft (DFG)</dd>
-              <dt>Institution</dt><dd>University of Potsdam</dd>
-              <dt>Period</dt><dd>Jan 2019 – Dec 2019</dd>
-            </dl>
-            <details class="project-objectives">
-              <summary>Objectives</summary>
-              <ul>
-                <li>Build language abstractions that let developers enforce privacy by design.</li>
-                <li>Develop a system where developers structure code into modules with defined permissions.</li>
-              </ul>
-            </details>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <h4>SmartPriv</h4>
-              <span class="project-role">Participant</span>
-            </div>
-            <dl class="project-meta">
-              <dt>Funding</dt><dd>German Federal Ministry of Education and Research (BMBF)</dd>
-              <dt>Institution</dt><dd>University of Potsdam</dd>
-              <dt>Period</dt><dd>Mar 2017 – Mar 2019</dd>
-            </dl>
-            <details class="project-objectives">
-              <summary>Objectives</summary>
-              <ul>
-                <li>Make the technical description of Android permissions clearer.</li>
-                <li>Show how apps access and share personal information.</li>
-                <li>Let users revoke or grant permissions at runtime while preserving functionality.</li>
-              </ul>
-            </details>
-          </article>
-
-          <article class="project-card">
-            <div class="project-card-header">
-              <h4>SMAPPER</h4>
-              <span class="project-role">Participant</span>
-            </div>
-            <dl class="project-meta">
-              <dt>Funding</dt><dd>EIT Digital</dd>
-              <dt>Institution</dt><dd>Saarland University</dd>
-              <dt>Period</dt><dd>Jan 2016 – Sep 2016</dd>
-            </dl>
-            <details class="project-objectives">
-              <summary>Objectives</summary>
-              <ul>
-                <li>Provide reliable third-party evaluation of mobile app security levels.</li>
-                <li>Enable early detection of risky or unusual permissions before installation.</li>
-              </ul>
-            </details>
-          </article>
-
-        </div>
+        <h3 class="subhead">Past Projects</h3>
+        <ul class="project-list">
+          <li class="project">
+            <h4><a href="https://portal.findresearcher.sdu.dk/en/projects/beyond-patching-empowering-organizations-to-stay-ahead-of-softwar/" target="_blank" rel="noopener noreferrer">Beyond Patching: Empowering Organizations to Stay Ahead of Software Security Threats <span aria-hidden="true">↗</span></a></h4>
+            <p class="project-meta">Co-Principal Investigator · Digital Lead (EU Structural Funds) · 2025–2026</p>
+          </li>
+          <li class="project">
+            <h4>Programming Principles and Abstraction for Privacy</h4>
+            <p class="project-meta">Participant · German Research Foundation (DFG) · University of Potsdam · 2019</p>
+          </li>
+          <li class="project">
+            <h4>SmartPriv</h4>
+            <p class="project-meta">Participant · German Federal Ministry of Education and Research (BMBF) · University of Potsdam · 2017–2019</p>
+          </li>
+          <li class="project">
+            <h4>SMAPPER</h4>
+            <p class="project-meta">Participant · EIT Digital · Saarland University · 2016</p>
+          </li>
+        </ul>
       </section>
 
       <!-- Team -->
@@ -417,48 +313,52 @@
           <img src="assets/img/team.jpg" alt="Two photos of our research group at SDU in a meeting room: standing together, and gathered around a table" width="1536" height="1024" loading="lazy" decoding="async">
         </figure>
 
+        <!-- Add "Postdocs" and "PhD Students" groups here, in the same format, when someone joins -->
+        <h3 class="subhead">Research Assistants</h3>
         <ul class="team-list">
           <li class="team-member">
-            <span class="team-initials" aria-hidden="true">JP</span>
-            <div class="team-info">
-              <h4>Jyoti Prakash <span class="team-tag">(Co-lead)</span></h4>
-              <p class="team-role">Assistant Professor</p>
-              <p class="team-focus">Multilingual program analysis and hybrid Android apps</p>
-            </div>
-            <a class="team-link" href="https://jpksh90.github.io" target="_blank" rel="noopener noreferrer">Website<span class="visually-hidden"> — Jyoti Prakash</span> <span aria-hidden="true">↗</span></a>
+            <h4><a href="https://www.linkedin.com/in/dimitrios-dafnis-972116203/" target="_blank" rel="noopener noreferrer">Dimitrios Dafnis <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">University of Southern Denmark</p>
           </li>
           <li class="team-member">
-            <span class="team-initials" aria-hidden="true">DD</span>
-            <div class="team-info">
-              <h4>Dimitrios Dafnis</h4>
-              <p class="team-role">Research Assistant</p>
-              <p class="team-focus">Cross-language type bugs in Android&rsquo;s JavaScriptEngine</p>
-            </div>
-            <a class="team-link" href="https://www.linkedin.com/in/dimitrios-dafnis-972116203/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> — Dimitrios Dafnis</span> <span aria-hidden="true">↗</span></a>
+            <h4><a href="https://www.linkedin.com/in/sahal-abdullah-237136206/" target="_blank" rel="noopener noreferrer">Sahal Abdullah <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">University of Southern Denmark</p>
           </li>
           <li class="team-member">
-            <span class="team-initials" aria-hidden="true">UJ</span>
-            <div class="team-info">
-              <h4>Umma Soneyatul Jannat</h4>
-              <p class="team-role">Teaching &amp; Research Assistant</p>
-            </div>
-            <a class="team-link" href="https://www.linkedin.com/in/umma-soneyatul-jannat-507746221/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> — Umma Soneyatul Jannat</span> <span aria-hidden="true">↗</span></a>
+            <h4><a href="https://www.linkedin.com/in/umma-soneyatul-jannat-507746221/" target="_blank" rel="noopener noreferrer">Umma Soneyatul Jannat <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">University of Southern Denmark</p>
           </li>
           <li class="team-member">
-            <span class="team-initials" aria-hidden="true">YY</span>
-            <div class="team-info">
-              <h4>Yusuf Mohamoud Yusuf</h4>
-              <p class="team-role">Research Assistant</p>
-            </div>
-            <a class="team-link" href="https://www.linkedin.com/in/yusuf-mohamoud-yusuf/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> — Yusuf Mohamoud Yusuf</span> <span aria-hidden="true">↗</span></a>
+            <h4><a href="https://www.linkedin.com/in/yusuf-mohamoud-yusuf/" target="_blank" rel="noopener noreferrer">Yusuf Mohamoud Yusuf <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">University of Southern Denmark</p>
+          </li>
+        </ul>
+
+        <h3 class="subhead">Collaborators</h3>
+        <ul class="team-list">
+          <li class="team-member">
+            <h4><a href="https://iitgn-fuss.github.io/people/abhishek/" target="_blank" rel="noopener noreferrer">Abhishek Bichhawat <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">Associate Professor, IIT Gandhinagar</p>
           </li>
           <li class="team-member">
-            <span class="team-initials" aria-hidden="true">SA</span>
-            <div class="team-info">
-              <h4>Sahal Abdullah</h4>
-              <p class="team-role">Research Assistant</p>
-            </div>
-            <a class="team-link" href="https://www.linkedin.com/in/sahal-abdullah-237136206/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> — Sahal Abdullah</span> <span aria-hidden="true">↗</span></a>
+            <h4><a href="https://portal.findresearcher.sdu.dk/en/persons/adal/" target="_blank" rel="noopener noreferrer">Adam Alami <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">Associate Professor, University of Southern Denmark</p>
+          </li>
+          <li class="team-member">
+            <h4><a href="https://cs.au.dk/~amoeller/" target="_blank" rel="noopener noreferrer">Anders Møller <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">Professor, Aarhus University</p>
+          </li>
+          <li class="team-member">
+            <h4><a href="https://jpksh90.github.io" target="_blank" rel="noopener noreferrer">Jyoti Prakash <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">Assistant Professor, University of Southern Denmark</p>
+          </li>
+          <li class="team-member">
+            <h4><a href="https://mircealungu.com" target="_blank" rel="noopener noreferrer">Mircea Lungu <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">Associate Professor, IT University of Copenhagen</p>
+          </li>
+          <li class="team-member">
+            <h4><a href="https://yannicnoller.github.io" target="_blank" rel="noopener noreferrer">Yannic Noller <span aria-hidden="true">↗</span></a></h4>
+            <p class="team-role">Professor, Ruhr University Bochum</p>
           </li>
         </ul>
 
@@ -473,336 +373,323 @@
       <section id="publications" class="section" aria-labelledby="pubs-h">
         <p class="eyebrow">Research output</p>
         <h2 id="pubs-h" class="section-title">Publications</h2>
-        <p class="lead">
-          My work spans static program analysis, information-flow security, automated program repair,
-          and software testing across mobile, multilingual, and concurrent systems.
-        </p>
 
-        <!-- Selected / All tabs — the tab strip is revealed by script.js once Selected has entries -->
-        <div class="pub-tabs" role="tablist" aria-label="Publication views" hidden>
-          <button type="button" role="tab" id="pub-tab-selected" aria-controls="pub-panel-selected" aria-selected="true">Selected</button>
-          <button type="button" role="tab" id="pub-tab-all" aria-controls="pub-panel-all" aria-selected="false" tabindex="-1">All publications</button>
-        </div>
-
-        <!-- Selected Publications — populated from the flagship entries in the All panel -->
-        <div id="pub-panel-selected" class="pub-panel" role="tabpanel" aria-labelledby="pub-tab-selected" hidden>
-          <ul class="pub-compact-list pub-selected-list"></ul>
-        </div>
-
-        <div id="pub-panel-all" class="pub-panel" role="tabpanel" aria-labelledby="pub-tab-all">
-        <div class="pub-controls">
-          <input id="pub-search" type="search" placeholder="Search title, author, or venue…" aria-label="Search publications">
-          <select id="pub-year-filter" aria-label="Filter publications by year">
-            <option value="all">All years</option>
-          </select>
-          <select id="pub-type-filter" aria-label="Filter publications by type">
-            <option value="all">All types</option>
-          </select>
-          <button id="pub-toggle-view" aria-pressed="false" title="Toggle card view">Card view</button>
-        </div>
+        <nav class="pub-years" aria-label="Jump to publication year">
+          <a href="#pubs-2027">2027</a>
+          <a href="#pubs-2026">2026</a>
+          <a href="#pubs-2025">2025</a>
+          <a href="#pubs-2024">2024</a>
+          <a href="#pubs-2023">2023</a>
+          <a href="#pubs-2021">2021</a>
+          <a href="#pubs-2020">2020</a>
+          <a href="#pubs-2019">2019</a>
+          <a href="#pubs-2018">2018</a>
+          <a href="#pubs-2017">2017</a>
+        </nav>
 
         <div class="pub-groups">
 
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2027</h3>
-            <ul class="pub-compact-list">
+          <section class="pub-year-group" id="pubs-2027" aria-labelledby="pubs-2027-h">
+            <h3 class="pub-year-heading" id="pubs-2027-h">2027</h3>
+            <ul class="pub-list">
               <li class="pub-item">
-                <div class="pub-title"><strong>Still Vulnerable: Characterizing Recurring WebView Issues in Sensitive Android Domains</strong></div>
-                <div class="pub-venue">ICSE 2027, Research Track</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Dafnis, Dimitrios; Jannat, Umma Soneyatul; Prakash, Jyoti; Kjærgaard, Mikkel Baun; <strong class="me">Tiwari, Abhishek</strong></span>
-                  <span class="pub-links"><a class="pub-link" href="https://conf.researchr.org/track/icse-2027/icse-2027-research-track" target="_blank" rel="noopener noreferrer">ICSE</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">ICSE’27</span>
                 </div>
-                <div class="pub-abstract">An empirical study of 2,205 hybrid-specific issues from 387 open-source Android repositories across 12 sensitive domains, deriving recurring bug and fix patterns that, encoded in the HybridFixer tool, led to 61 accepted pull requests in F-Droid apps.</div>
+                <h4 class="pub-title">Still Vulnerable: Characterizing Recurring WebView Issues in Sensitive Android Domains</h4>
+                <p class="pub-authors">Dimitrios Dafnis, Umma Soneyatul Jannat, Jyoti Prakash, Mikkel Baun Kjærgaard, <strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">International Conference on Software Engineering (ICSE), 2027. Accepted.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding</strong></div>
-                <div class="pub-venue">CHASE 2027</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Alami, Adam; Abdeen, Waleed; <strong class="me">Tiwari, Abhishek</strong></span>
-                  <span class="pub-links"><a class="pub-link" href="https://conf.researchr.org/track/chase-2027/chase-2027-papers" target="_blank" rel="noopener noreferrer">CHASE</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">CHASE’27</span>
                 </div>
-                <div class="pub-abstract">A two-phase qualitative study of agentic coding showing how the software engineer's role shifts from writing code to directing, evaluating, and answering for AI agents' output, captured in the Sandwich Model of personal and organizational pressures.</div>
+                <h4 class="pub-title">The Last Line of Code! Reconstituting the Role of Software Engineers in Agentic Coding</h4>
+                <p class="pub-authors">Adam Alami, Waleed Abdeen, <strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">International Conference on Cooperative and Human Aspects of Software Engineering (CHASE), 2027. Accepted.</p>
               </li>
             </ul>
           </section>
 
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2026</h3>
-            <ul class="pub-compact-list">
+          <section class="pub-year-group" id="pubs-2026" aria-labelledby="pubs-2026-h">
+            <h3 class="pub-year-heading" id="pubs-2026-h">2026</h3>
+            <ul class="pub-list">
               <li class="pub-item">
-                <div class="pub-title"><strong>Sentry: Towards a Sound Dynamic Analysis Framework for Hybrid Android Applications</strong></div>
-                <div class="pub-venue">SECUTE 2026, ASE 2026 Workshops</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Prakash, Jyoti; Yde, Mathias Ransgaard; Campusano, Miguel; <strong class="me">Tiwari, Abhishek</strong></span>
-                  <span class="pub-links"><a class="pub-link" href="https://conf.researchr.org/details/ase-2026/secute-2026-papers/3/Sentry-Towards-a-Sound-Dynamic-Analysis-Framework-for-Hybrid-Android-Applications" target="_blank" rel="noopener noreferrer">ASE</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">SECUTE’26</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1145/3843781.3844624" target="_blank" rel="noopener noreferrer" aria-label="DOI: Sentry: Towards a Cross-Language Dynamic Analysis Framework for Hybrid Android Applications">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">A dynamic analysis framework that combines native instrumentation with a page-level JavaScript probe to trace security-relevant behavior across the Android–WebView boundary in hybrid apps.</div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1145/3843781.3844624" target="_blank" rel="noopener noreferrer">Sentry: Towards a Cross-Language Dynamic Analysis Framework for Hybrid Android Applications</a></h4>
+                <p class="pub-authors">Jyoti Prakash, Mathias Ransgaard Yde, Miguel Campusano, <strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">International Workshop on Software Security Testing (SECUTE) at ASE, 2026.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>PrevaRank: Ranking Plausible Patches by Historic Feature Frequencies</strong></div>
-                <div class="pub-venue">Journal of Systems and Software, Vol. 240, 112921 · also ASE 2026 Journal-First</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Bhuiyan, Shifat Sahariar; <strong class="me">Tiwari, Abhishek</strong>; Pei, Yu; Furia, Carlo A.</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1016/j.jss.2026.112921" target="_blank" rel="noopener noreferrer">DOI</a><a class="pub-link" href="https://doi.org/10.48550/arXiv.2407.17240" target="_blank" rel="noopener noreferrer">arXiv</a><a class="pub-link" href="https://conf.researchr.org/details/ase-2026/ase-2026-journal-first/6/PrevaRank-Ranking-Plausible-Patches-by-Historic-Feature-Frequencies" target="_blank" rel="noopener noreferrer">ASE</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">JSS’26</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1016/j.jss.2026.112921" target="_blank" rel="noopener noreferrer" aria-label="DOI: PrevaRank: Ranking Plausible Patches by Historic Feature Frequencies">DOI <span aria-hidden="true">↗</span></a><a class="pub-link" href="https://doi.org/10.48550/arXiv.2407.17240" target="_blank" rel="noopener noreferrer" aria-label="arXiv: PrevaRank: Ranking Plausible Patches by Historic Feature Frequencies">arXiv <span aria-hidden="true">↗</span></a><a class="pub-link" href="https://conf.researchr.org/details/ase-2026/ase-2026-journal-first/6/PrevaRank-Ranking-Plausible-Patches-by-Historic-Feature-Frequencies" target="_blank" rel="noopener noreferrer" aria-label="Details: PrevaRank: Ranking Plausible Patches by Historic Feature Frequencies">Details <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">A technique for ranking plausible patches produced by automated program repair tools using feature similarity with historic programmer-written fixes.</div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1016/j.jss.2026.112921" target="_blank" rel="noopener noreferrer">PrevaRank: Ranking Plausible Patches by Historic Feature Frequencies</a></h4>
+                <p class="pub-authors">Shifat Sahariar Bhuiyan, <strong class="me">Abhishek Tiwari</strong>, Yu Pei, Carlo A. Furia</p>
+                <p class="pub-venue">Journal of Systems and Software (JSS), 2026. Also in the ASE 2026 Journal-First Track.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>JetTyped: A Study of Cross-Language Type Bugs in Android's JavaScriptEngine</strong></div>
-                <div class="pub-venue">ISSRE 2026, Research Track</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Prakash, Jyoti; Dafnis, Dimitrios; Kjærgaard, Mikkel Baun</span>
-                  <span class="pub-links"><a class="pub-link" href="assets/papers/jettyped-issre-2026.pdf" target="_blank" rel="noopener noreferrer">PDF</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">ISSRE’26</span>
+                  <span class="pub-links"><a class="pub-link" href="assets/papers/jettyped-issre-2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: JetTyped: A Study of Cross-Language Type Bugs in Android&#x27;s JavaScriptEngine">PDF <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">An empirical study of Jetpack JavaScriptEngine adoption that identifies cross-language type bugs in Android apps using a hybrid analysis framework.</div>
+                <h4 class="pub-title"><a href="assets/papers/jettyped-issre-2026.pdf" target="_blank" rel="noopener noreferrer">JetTyped: A Study of Cross-Language Type Bugs in Android's JavaScriptEngine</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Jyoti Prakash, Dimitrios Dafnis, Mikkel Baun Kjærgaard</p>
+                <p class="pub-venue">International Symposium on Software Reliability Engineering (ISSRE), 2026.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>Towards Analyzing N-language Polyglot Programs</strong></div>
-                <div class="pub-venue">SANER 2026, Early Research Achievement Track</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Prakash, Jyoti; <strong class="me">Tiwari, Abhishek</strong>; Kjærgaard, Mikkel Baun</span>
+                <div class="pub-meta">
+                  <span class="pub-label">SANER’26</span>
+                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/abs/2602.00303" target="_blank" rel="noopener noreferrer" aria-label="arXiv: Towards Analyzing N-language Polyglot Programs">arXiv <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">A research vision on the analysis of three-language (and beyond) polyglot systems.</div>
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2602.00303" target="_blank" rel="noopener noreferrer">Towards Analyzing N-language Polyglot Programs</a></h4>
+                <p class="pub-authors">Jyoti Prakash, <strong class="me">Abhishek Tiwari</strong>, Mikkel Baun Kjærgaard</p>
+                <p class="pub-venue">International Conference on Software Analysis, Evolution and Reengineering (SANER), Early Research Achievement Track, 2026.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>A Measurement Study on the Adoption of Pledges and Unveils in the OpenBSD Operating System</strong></div>
-                <div class="pub-venue">SANER 2026, Short Paper Track</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Ruohonen, Jukka; Sierszecki, Krzysztof; <strong class="me">Tiwari, Abhishek</strong></span>
+                <div class="pub-meta">
+                  <span class="pub-label">SANER’26</span>
+                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/abs/2607.03056" target="_blank" rel="noopener noreferrer" aria-label="arXiv: A Measurement Study on the Adoption of Pledges and Unveils in the OpenBSD Operating System">arXiv <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">A longitudinal empirical study of the adoption of pledge and unveil in OpenBSD, covering 19 releases.</div>
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2607.03056" target="_blank" rel="noopener noreferrer">A Measurement Study on the Adoption of Pledges and Unveils in the OpenBSD Operating System</a></h4>
+                <p class="pub-authors">Jukka Ruohonen, Krzysztof Sierszecki, <strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">International Conference on Software Analysis, Evolution and Reengineering (SANER), Short Paper Track, 2026.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>Empirical Derivations from an Evolving Test Suite</strong></div>
-                <div class="pub-venue">VST 2026, SANER 2026 Workshops</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Ruohonen, Jukka; <strong class="me">Tiwari, Abhishek</strong></span>
-                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/abs/2511.00915" target="_blank" rel="noopener noreferrer">arXiv</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">VST’26</span>
+                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/abs/2511.00915" target="_blank" rel="noopener noreferrer" aria-label="arXiv: Empirical Derivations from an Evolving Test Suite">arXiv <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">A longitudinal empirical analysis of the NetBSD automated test suite, from its early introduction to late 2025.</div>
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2511.00915" target="_blank" rel="noopener noreferrer">Empirical Derivations from an Evolving Test Suite</a></h4>
+                <p class="pub-authors">Jukka Ruohonen, <strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">Workshop on Validation, Analysis and Evolution of Software Tests (VST) at SANER, 2026.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>From Commits to Corrections: Toward Lightweight Mining of Python Bug-Fix Patterns from GitHub</strong></div>
-                <div class="pub-venue">ISEC 2026</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Spangenberg, Emil; Toftdahl, Jens Christian; Leed, Joakim; Hansen, Oliver Feldborg; Worm, Torben; <strong class="me">Tiwari, Abhishek</strong>; Kjærgaard, Mikkel Baun</span>
+                <div class="pub-meta">
+                  <span class="pub-label">ISEC’26</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1145/3796563.3796573" target="_blank" rel="noopener noreferrer" aria-label="DOI: From Commits to Corrections: Toward Lightweight Mining of Python Bug-Fix Patterns from GitHub">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">A lightweight pipeline for mining GitHub Python repositories to infer semantic patterns between bug types and patch fixes.</div>
-              </li>
-            </ul>
-          </section>
-
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2025</h3>
-            <ul class="pub-compact-list">
-              <li class="pub-item">
-                <div class="pub-title"><strong>Modular Unification of Unilingual Pointer Analyses to Multilingual FFI-based Programs</strong></div>
-                <div class="pub-venue">Science of Computer Programming, Elsevier, Vol. 243 · also SANER 2026 Journal-First</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Prakash, Jyoti; <strong class="me">Tiwari, Abhishek</strong>; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1016/j.scico.2025.103278" target="_blank" rel="noopener noreferrer">DOI</a></span>
-                </div>
-                <div class="pub-abstract">Introduces a unified pointer analysis approach across multilingual and FFI-based systems.</div>
-              </li>
-              <li class="pub-item">
-                <div class="pub-title"><strong>Vulnerability Patching Across Software Products and Software Components: A Case Study of Red Hat's Product Portfolio</strong></div>
-                <div class="pub-venue">arXiv:2509.13117</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Ruohonen, Jukka; Abdullahi, Sani; <strong class="me">Tiwari, Abhishek</strong></span>
-                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/abs/2509.13117" target="_blank" rel="noopener noreferrer">arXiv</a></span>
-                </div>
-                <div class="pub-abstract">Empirical case study on vulnerability patching across product portfolios.</div>
-              </li>
-              <li class="pub-item">
-                <div class="pub-title"><strong>Towards Systematic Specification and Verification of Fairness Requirements: A Position Paper</strong></div>
-                <div class="pub-venue">IEEE REW 2025, pp. 405–411</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Ramadan, Qusai; Ruohonen, Jukka; <strong class="me">Tiwari, Abhishek</strong>; Alami, Adam; Boukhers, Zeyd</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/REW66121.2025.00059" target="_blank" rel="noopener noreferrer">DOI</a></span>
-                </div>
-                <div class="pub-abstract">Position paper proposing systematic fairness specification and verification directions.</div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1145/3796563.3796573" target="_blank" rel="noopener noreferrer">From Commits to Corrections: Toward Lightweight Mining of Python Bug-Fix Patterns from GitHub</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Emil Spangenberg, Jens Christian Toftdahl, Joakim Leed, Oliver Feldborg Hansen, Torben Worm, Mikkel Baun Kjærgaard</p>
+                <p class="pub-venue">Innovations in Software Engineering Conference (ISEC), 2026.</p>
               </li>
             </ul>
           </section>
 
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2024</h3>
-            <ul class="pub-compact-list">
+          <section class="pub-year-group" id="pubs-2025" aria-labelledby="pubs-2025-h">
+            <h3 class="pub-year-heading" id="pubs-2025-h">2025</h3>
+            <ul class="pub-list">
               <li class="pub-item">
-                <div class="pub-title"><strong>Challenges of Multilingual Program Specification and Analysis</strong></div>
-                <div class="pub-venue">ISoLA 2024 (LNCS 15224), Springer, pp. 124–143</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Furia, Carlo A.; <strong class="me">Tiwari, Abhishek</strong></span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-031-75380-0_8" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">SCP’25</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1016/j.scico.2025.103278" target="_blank" rel="noopener noreferrer" aria-label="DOI: Modular Unification of Unilingual Pointer Analyses to Multilingual FFI-based Programs">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Surveys the open challenges of specifying and analyzing programs written in multiple languages, covering FFI boundaries and cross-language analysis.</div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1016/j.scico.2025.103278" target="_blank" rel="noopener noreferrer">Modular Unification of Unilingual Pointer Analyses to Multilingual FFI-based Programs</a></h4>
+                <p class="pub-authors">Jyoti Prakash, <strong class="me">Abhishek Tiwari</strong>, Christian Hammer</p>
+                <p class="pub-venue">Science of Computer Programming (SCP), 2025. Also in the SANER 2026 Journal-First Track.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>Automated Repair of Information Flow Security in Android Implicit Inter-App Communication</strong></div>
-                <div class="pub-venue">FM 2024 (LNCS 14933), Springer, pp. 285–303</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Prakash, Jyoti; Dong, Zhen; Furia, Carlo A.</span>
-                  <span class="pub-links"><a class="pub-link" href="https://bugcounting.net/pubs/fm24-intent-repair.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link" href="https://doi.org/10.1007/978-3-031-71162-6_15" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">arXiv’25</span>
+                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/abs/2509.13117" target="_blank" rel="noopener noreferrer" aria-label="arXiv: Vulnerability Patching Across Software Products and Software Components: A Case Study of Red Hat&#x27;s Product Portfolio">arXiv <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Automated repair techniques for information flow vulnerabilities in Android implicit inter-app communication.</div>
+                <h4 class="pub-title"><a href="https://arxiv.org/abs/2509.13117" target="_blank" rel="noopener noreferrer">Vulnerability Patching Across Software Products and Software Components: A Case Study of Red Hat's Product Portfolio</a></h4>
+                <p class="pub-authors">Jukka Ruohonen, Sani Abdullahi, <strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">arXiv preprint 2509.13117, 2025.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>Reproducing Timing-Dependent GUI Flaky Tests in Android Apps via a Single Event Delay</strong></div>
-                <div class="pub-venue">ISSTA 2024, pp. 1504–1515</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Cai, Xiaobao; Dong, Zhen; Wang, Yongjiang; <strong class="me">Tiwari, Abhishek</strong>; Peng, Xin</span>
-                  <span class="pub-links"><a class="pub-link" href="https://zhendong2050.github.io/res/ISSTA24.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link" href="https://doi.org/10.1145/3650212.3680377" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">REW’25</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/REW66121.2025.00059" target="_blank" rel="noopener noreferrer" aria-label="DOI: Towards Systematic Specification and Verification of Fairness Requirements: A Position Paper">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Technique for reproducing timing-dependent GUI flaky tests using a single event delay.</div>
-              </li>
-            </ul>
-          </section>
-
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2023</h3>
-            <ul class="pub-compact-list">
-              <li class="pub-item">
-                <div class="pub-title"><strong>Hippodrome: Data Race Repair Using Static Analysis Summaries</strong></div>
-                <div class="pub-venue">ACM TOSEM, Vol. 32, No. 2, pp. 41:1–41:33</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Costea, Andreea; <strong class="me">Tiwari, Abhishek</strong>; Chianasta, Sigmund; R, Kishore; Roychoudhury, Abhik; Sergey, Ilya</span>
-                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/pdf/2108.02490.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link" href="https://doi.org/10.1145/3546942" target="_blank" rel="noopener noreferrer">DOI</a></span>
-                </div>
-                <div class="pub-abstract">Data race repair approach employing static analysis summaries to propose fixes.</div>
-              </li>
-              <li class="pub-item">
-                <div class="pub-title"><strong>Demand-driven Information Flow Analysis of WebView in Android Hybrid Apps</strong></div>
-                <div class="pub-venue">ISSRE 2023, pp. 415–426</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Prakash, Jyoti; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="assets/papers/webview-ifa-issre-2023.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link" href="https://doi.org/10.1109/ISSRE59848.2023.00020" target="_blank" rel="noopener noreferrer">DOI</a></span>
-                </div>
-                <div class="pub-abstract">Demand-driven information flow analysis tailored for WebView in hybrid Android apps.</div>
-              </li>
-              <li class="pub-item">
-                <div class="pub-title"><strong>IWANDROID: Demand-driven Information Flow Analysis of WebView in Android Hybrid Apps</strong></div>
-                <div class="pub-venue">Zenodo Artifact</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Prakash, Jyoti; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.5281/zenodo.8270545" target="_blank" rel="noopener noreferrer">DOI</a></span>
-                </div>
-                <div class="pub-abstract">Artifact for demand-driven information flow analysis for WebView.</div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1109/REW66121.2025.00059" target="_blank" rel="noopener noreferrer">Towards Systematic Specification and Verification of Fairness Requirements: A Position Paper</a></h4>
+                <p class="pub-authors">Qusai Ramadan, Jukka Ruohonen, <strong class="me">Abhishek Tiwari</strong>, Adam Alami, Zeyd Boukhers</p>
+                <p class="pub-venue">International Requirements Engineering Conference Workshops (REW), 2025.</p>
               </li>
             </ul>
           </section>
 
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2021</h3>
-            <ul class="pub-compact-list">
+          <section class="pub-year-group" id="pubs-2024" aria-labelledby="pubs-2024-h">
+            <h3 class="pub-year-heading" id="pubs-2024-h">2024</h3>
+            <ul class="pub-list">
               <li class="pub-item">
-                <div class="pub-title"><strong>Flaky Test Detection in Android via Event Order Exploration</strong></div>
-                <div class="pub-venue">ESEC/FSE 2021, pp. 367–378</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Dong, Zhen; <strong class="me">Tiwari, Abhishek</strong>; Yu, Xiao Liang; Roychoudhury, Abhik</span>
-                  <span class="pub-links"><a class="pub-link" href="https://www.comp.nus.edu.sg/~abhik/pdf/FSE21.pdf" target="_blank" rel="noopener noreferrer">PDF</a><a class="pub-link" href="https://doi.org/10.1145/3468264.3468584" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">ISoLA’24</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-031-75380-0_8" target="_blank" rel="noopener noreferrer" aria-label="DOI: Challenges of Multilingual Program Specification and Analysis">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Detection of flaky tests in Android via exploration of event order.</div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1007/978-3-031-75380-0_8" target="_blank" rel="noopener noreferrer">Challenges of Multilingual Program Specification and Analysis</a></h4>
+                <p class="pub-authors">Carlo A. Furia, <strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">International Symposium on Leveraging Applications of Formal Methods, Verification and Validation (ISoLA), 2024.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>Effects of Program Representation on Pointer Analyses — An Empirical Study</strong></div>
-                <div class="pub-venue">FASE 2021, Springer LNCS, pp. 240–261</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Prakash, Jyoti; <strong class="me">Tiwari, Abhishek</strong>; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-030-71500-7_12" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">FM’24</span>
+                  <span class="pub-links"><a class="pub-link" href="https://bugcounting.net/pubs/fm24-intent-repair.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Automated Repair of Information Flow Security in Android Implicit Inter-App Communication">PDF <span aria-hidden="true">↗</span></a><a class="pub-link" href="https://doi.org/10.1007/978-3-031-71162-6_15" target="_blank" rel="noopener noreferrer" aria-label="DOI: Automated Repair of Information Flow Security in Android Implicit Inter-App Communication">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">An empirical study of how differences in intermediate representation and class hierarchy across frameworks such as Soot and WALA affect pointer-analysis precision, using two new metrics that isolate each factor.</div>
+                <h4 class="pub-title"><a href="https://bugcounting.net/pubs/fm24-intent-repair.pdf" target="_blank" rel="noopener noreferrer">Automated Repair of Information Flow Security in Android Implicit Inter-App Communication</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Jyoti Prakash, Zhen Dong, Carlo A. Furia</p>
+                <p class="pub-venue">International Symposium on Formal Methods (FM), 2024.</p>
               </li>
-            </ul>
-          </section>
-
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2020</h3>
-            <ul class="pub-compact-list">
               <li class="pub-item">
-                <div class="pub-title"><strong>A Large Scale Analysis of Android–Web Hybridization</strong></div>
-                <div class="pub-venue">Journal of Systems and Software, Elsevier, Vol. 170</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Prakash, Jyoti; Groß, Sascha; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1016/j.jss.2020.110775" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">ISSTA’24</span>
+                  <span class="pub-links"><a class="pub-link" href="https://zhendong2050.github.io/res/ISSTA24.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Reproducing Timing-Dependent GUI Flaky Tests in Android Apps via a Single Event Delay">PDF <span aria-hidden="true">↗</span></a><a class="pub-link" href="https://doi.org/10.1145/3650212.3680377" target="_blank" rel="noopener noreferrer" aria-label="DOI: Reproducing Timing-Dependent GUI Flaky Tests in Android Apps via a Single Event Delay">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Large-scale analysis of Android–web hybridization in applications.</div>
+                <h4 class="pub-title"><a href="https://zhendong2050.github.io/res/ISSTA24.pdf" target="_blank" rel="noopener noreferrer">Reproducing Timing-Dependent GUI Flaky Tests in Android Apps via a Single Event Delay</a></h4>
+                <p class="pub-authors">Xiaobao Cai, Zhen Dong, Yongjiang Wang, <strong class="me">Abhishek Tiwari</strong>, Xin Peng</p>
+                <p class="pub-venue">International Symposium on Software Testing and Analysis (ISSTA), 2024.</p>
               </li>
             </ul>
           </section>
 
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2019</h3>
-            <ul class="pub-compact-list">
+          <section class="pub-year-group" id="pubs-2023" aria-labelledby="pubs-2023-h">
+            <h3 class="pub-year-heading" id="pubs-2023-h">2023</h3>
+            <ul class="pub-list">
               <li class="pub-item">
-                <div class="pub-title"><strong>Enhancing Users' Privacy: Static Resolution of the Dynamic Properties of Android</strong></div>
-                <div class="pub-venue">PhD Thesis, University of Potsdam, pp. 1–111</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong></span>
-                  <span class="pub-links"><a class="pub-link" href="https://d-nb.info/1192276272" target="_blank" rel="noopener noreferrer">DNB</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">TOSEM’23</span>
+                  <span class="pub-links"><a class="pub-link" href="https://arxiv.org/pdf/2108.02490.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Hippodrome: Data Race Repair Using Static Analysis Summaries">PDF <span aria-hidden="true">↗</span></a><a class="pub-link" href="https://doi.org/10.1145/3546942" target="_blank" rel="noopener noreferrer" aria-label="DOI: Hippodrome: Data Race Repair Using Static Analysis Summaries">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Static techniques to reason about dynamic Android properties for privacy.</div>
+                <h4 class="pub-title"><a href="https://arxiv.org/pdf/2108.02490.pdf" target="_blank" rel="noopener noreferrer">Hippodrome: Data Race Repair Using Static Analysis Summaries</a></h4>
+                <p class="pub-authors">Andreea Costea, <strong class="me">Abhishek Tiwari</strong>, Sigmund Chianasta, Kishore R, Abhik Roychoudhury, Ilya Sergey</p>
+                <p class="pub-venue">ACM Transactions on Software Engineering and Methodology (TOSEM), 2023.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>IIFA: Modular Inter-App Intent Information Flow Analysis of Android Applications</strong></div>
-                <div class="pub-venue">SecureComm 2019 (LNICST 305), Springer, pp. 335–349</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Groß, Sascha; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-030-37231-6_19" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">ISSRE’23</span>
+                  <span class="pub-links"><a class="pub-link" href="assets/papers/webview-ifa-issre-2023.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Demand-driven Information Flow Analysis of WebView in Android Hybrid Apps">PDF <span aria-hidden="true">↗</span></a><a class="pub-link" href="https://doi.org/10.1109/ISSRE59848.2023.00020" target="_blank" rel="noopener noreferrer" aria-label="DOI: Demand-driven Information Flow Analysis of WebView in Android Hybrid Apps">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Modular inter-app intent information flow analysis for Android apps.</div>
+                <h4 class="pub-title"><a href="assets/papers/webview-ifa-issre-2023.pdf" target="_blank" rel="noopener noreferrer">Demand-driven Information Flow Analysis of WebView in Android Hybrid Apps</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Jyoti Prakash, Christian Hammer</p>
+                <p class="pub-venue">International Symposium on Software Reliability Engineering (ISSRE), 2023.</p>
               </li>
               <li class="pub-item">
-                <div class="pub-title"><strong>LUDroid: A Large Scale Analysis of Android–Web Hybridization</strong></div>
-                <div class="pub-venue">SCAM 2019, pp. 256–267</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Prakash, Jyoti; Groß, Sascha; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/SCAM.2019.00036" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">MOBILESoft’23</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/MOBILSoft59058.2023.00011" target="_blank" rel="noopener noreferrer" aria-label="DOI: Understanding the Impact of Fingerprinting in Android Hybrid Apps">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Large-scale static analysis of Android–web hybridization, examining how apps integrate web content via WebView.</div>
-              </li>
-            </ul>
-          </section>
-
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2018</h3>
-            <ul class="pub-compact-list">
-              <li class="pub-item">
-                <div class="pub-title"><strong>PIAnalyzer: A Precise Approach to PendingIntent Vulnerability Analysis</strong></div>
-                <div class="pub-venue">ESORICS 2018 (LNCS 11099), Springer, pp. 41–59</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Groß, Sascha; <strong class="me">Tiwari, Abhishek</strong>; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-319-98989-1_3" target="_blank" rel="noopener noreferrer">DOI</a></span>
-                </div>
-                <div class="pub-abstract">PIAnalyzer: precise analysis for PendingIntent vulnerabilities.</div>
-              </li>
-              <li class="pub-item">
-                <div class="pub-title"><strong>A Formal Logic Framework for the Automation of the Right to Be Forgotten</strong></div>
-                <div class="pub-venue">SecureComm 2018 (LNICST 254), Springer, pp. 95–111</div>
-                <div class="pub-footer">
-                  <span class="pub-authors"><strong class="me">Tiwari, Abhishek</strong>; Bendun, Fabian; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-030-01701-9_6" target="_blank" rel="noopener noreferrer">DOI</a></span>
-                </div>
-                <div class="pub-abstract">Formal logic framework for automating right-to-be-forgotten requirements.</div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1109/MOBILSoft59058.2023.00011" target="_blank" rel="noopener noreferrer">Understanding the Impact of Fingerprinting in Android Hybrid Apps</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Jyoti Prakash, Alimerdan Rahimov, Christian Hammer</p>
+                <p class="pub-venue">International Conference on Mobile Software Engineering and Systems (MOBILESoft), 2023.</p>
+                <p class="pub-award"><span aria-hidden="true">🏆</span> ACM SIGSOFT Distinguished Paper Award</p>
               </li>
             </ul>
           </section>
 
-          <section class="pub-year-group">
-            <h3 class="pub-year-heading">2017</h3>
-            <ul class="pub-compact-list">
+          <section class="pub-year-group" id="pubs-2021" aria-labelledby="pubs-2021-h">
+            <h3 class="pub-year-heading" id="pubs-2021-h">2021</h3>
+            <ul class="pub-list">
               <li class="pub-item">
-                <div class="pub-title"><strong>ThiefTrap: An Anti-theft Framework for Android</strong></div>
-                <div class="pub-venue">SecureComm 2017 (LNICST 238), Springer, pp. 167–184</div>
-                <div class="pub-footer">
-                  <span class="pub-authors">Groß, Sascha; <strong class="me">Tiwari, Abhishek</strong>; Hammer, Christian</span>
-                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-319-78813-5_9" target="_blank" rel="noopener noreferrer">DOI</a></span>
+                <div class="pub-meta">
+                  <span class="pub-label">FSE’21</span>
+                  <span class="pub-links"><a class="pub-link" href="https://www.comp.nus.edu.sg/~abhik/pdf/FSE21.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Flaky Test Detection in Android via Event Order Exploration">PDF <span aria-hidden="true">↗</span></a><a class="pub-link" href="https://doi.org/10.1145/3468264.3468584" target="_blank" rel="noopener noreferrer" aria-label="DOI: Flaky Test Detection in Android via Event Order Exploration">DOI <span aria-hidden="true">↗</span></a></span>
                 </div>
-                <div class="pub-abstract">Anti-theft framework design and evaluation for Android devices.</div>
+                <h4 class="pub-title"><a href="https://www.comp.nus.edu.sg/~abhik/pdf/FSE21.pdf" target="_blank" rel="noopener noreferrer">Flaky Test Detection in Android via Event Order Exploration</a></h4>
+                <p class="pub-authors">Zhen Dong, <strong class="me">Abhishek Tiwari</strong>, Xiao Liang Yu, Abhik Roychoudhury</p>
+                <p class="pub-venue">European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE), 2021.</p>
+              </li>
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">FASE’21</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-030-71500-7_12" target="_blank" rel="noopener noreferrer" aria-label="DOI: Effects of Program Representation on Pointer Analyses — An Empirical Study">DOI <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1007/978-3-030-71500-7_12" target="_blank" rel="noopener noreferrer">Effects of Program Representation on Pointer Analyses — An Empirical Study</a></h4>
+                <p class="pub-authors">Jyoti Prakash, <strong class="me">Abhishek Tiwari</strong>, Christian Hammer</p>
+                <p class="pub-venue">International Conference on Fundamental Approaches to Software Engineering (FASE), 2021.</p>
               </li>
             </ul>
           </section>
-        </div>
+
+          <section class="pub-year-group" id="pubs-2020" aria-labelledby="pubs-2020-h">
+            <h3 class="pub-year-heading" id="pubs-2020-h">2020</h3>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">JSS’20</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1016/j.jss.2020.110775" target="_blank" rel="noopener noreferrer" aria-label="DOI: A Large Scale Analysis of Android–Web Hybridization">DOI <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1016/j.jss.2020.110775" target="_blank" rel="noopener noreferrer">A Large Scale Analysis of Android–Web Hybridization</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Jyoti Prakash, Sascha Groß, Christian Hammer</p>
+                <p class="pub-venue">Journal of Systems and Software (JSS), 2020.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="pub-year-group" id="pubs-2019" aria-labelledby="pubs-2019-h">
+            <h3 class="pub-year-heading" id="pubs-2019-h">2019</h3>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">Dissertation</span>
+                  <span class="pub-links"><a class="pub-link" href="https://d-nb.info/1192276272" target="_blank" rel="noopener noreferrer" aria-label="Library: Enhancing Users&#x27; Privacy: Static Resolution of the Dynamic Properties of Android">Library <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://d-nb.info/1192276272" target="_blank" rel="noopener noreferrer">Enhancing Users' Privacy: Static Resolution of the Dynamic Properties of Android</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong></p>
+                <p class="pub-venue">PhD thesis, University of Potsdam, 2019.</p>
+              </li>
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">SecureComm’19</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-030-37231-6_19" target="_blank" rel="noopener noreferrer" aria-label="DOI: IIFA: Modular Inter-App Intent Information Flow Analysis of Android Applications">DOI <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1007/978-3-030-37231-6_19" target="_blank" rel="noopener noreferrer">IIFA: Modular Inter-App Intent Information Flow Analysis of Android Applications</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Sascha Groß, Christian Hammer</p>
+                <p class="pub-venue">International Conference on Security and Privacy in Communication Networks (SecureComm), 2019.</p>
+              </li>
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">SCAM’19</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/SCAM.2019.00036" target="_blank" rel="noopener noreferrer" aria-label="DOI: LUDroid: A Large Scale Analysis of Android–Web Hybridization">DOI <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1109/SCAM.2019.00036" target="_blank" rel="noopener noreferrer">LUDroid: A Large Scale Analysis of Android–Web Hybridization</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Jyoti Prakash, Sascha Groß, Christian Hammer</p>
+                <p class="pub-venue">International Working Conference on Source Code Analysis and Manipulation (SCAM), 2019.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="pub-year-group" id="pubs-2018" aria-labelledby="pubs-2018-h">
+            <h3 class="pub-year-heading" id="pubs-2018-h">2018</h3>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">ESORICS’18</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-319-98989-1_3" target="_blank" rel="noopener noreferrer" aria-label="DOI: PIAnalyzer: A Precise Approach for PendingIntent Vulnerability Analysis">DOI <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1007/978-3-319-98989-1_3" target="_blank" rel="noopener noreferrer">PIAnalyzer: A Precise Approach for PendingIntent Vulnerability Analysis</a></h4>
+                <p class="pub-authors">Sascha Groß, <strong class="me">Abhishek Tiwari</strong>, Christian Hammer</p>
+                <p class="pub-venue">European Symposium on Research in Computer Security (ESORICS), 2018.</p>
+              </li>
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">SecureComm’18</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-030-01701-9_6" target="_blank" rel="noopener noreferrer" aria-label="DOI: A Formal Logic Framework for the Automation of the Right to Be Forgotten">DOI <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1007/978-3-030-01701-9_6" target="_blank" rel="noopener noreferrer">A Formal Logic Framework for the Automation of the Right to Be Forgotten</a></h4>
+                <p class="pub-authors"><strong class="me">Abhishek Tiwari</strong>, Fabian Bendun, Christian Hammer</p>
+                <p class="pub-venue">International Conference on Security and Privacy in Communication Networks (SecureComm), 2018.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="pub-year-group" id="pubs-2017" aria-labelledby="pubs-2017-h">
+            <h3 class="pub-year-heading" id="pubs-2017-h">2017</h3>
+            <ul class="pub-list">
+              <li class="pub-item">
+                <div class="pub-meta">
+                  <span class="pub-label">SecureComm’17</span>
+                  <span class="pub-links"><a class="pub-link" href="https://doi.org/10.1007/978-3-319-78813-5_9" target="_blank" rel="noopener noreferrer" aria-label="DOI: ThiefTrap: An Anti-theft Framework for Android">DOI <span aria-hidden="true">↗</span></a></span>
+                </div>
+                <h4 class="pub-title"><a href="https://doi.org/10.1007/978-3-319-78813-5_9" target="_blank" rel="noopener noreferrer">ThiefTrap: An Anti-theft Framework for Android</a></h4>
+                <p class="pub-authors">Sascha Groß, <strong class="me">Abhishek Tiwari</strong>, Christian Hammer</p>
+                <p class="pub-venue">International Conference on Security and Privacy in Communication Networks (SecureComm), 2017.</p>
+              </li>
+            </ul>
+          </section>
         </div>
       </section>
 
